@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>待办事项</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1 class="title">
+          <span class="titleIcon" aria-hidden="true">📝</span> 我的待办清单
+        </h1>
+        <div class="stats" aria-live="polite">
+          <span class="stat">
+            未完成：<strong id="countTodo">0</strong>
+          </span>
+          <span class="stat">
+            已完成：<strong id="countDone">0</strong>
+          </span>
+        </div>
+      </header>
+
+      <section class="card" aria-label="添加任务">
+        <form id="todoForm" class="composer">
+          <input
+            id="todoInput"
+            class="input"
+            type="text"
+            placeholder="今天要做什么？"
+            autocomplete="off"
+          />
+          <select id="prioritySelect" class="select" aria-label="任务优先级">
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+          <button id="addBtn" class="btn btn-primary" type="submit">
+            ➕ 添加任务
+          </button>
+          <button id="clearDoneBtn" class="btn btn-secondary" type="button">
+            清空已完成
+          </button>
+          <button id="clearAllBtn" class="btn btn-danger" type="button">
+            全部清空
+          </button>
+        </form>
+      </section>
+
+      <section class="card" aria-label="任务列表">
+        <ul id="todoList" class="list"></ul>
+        <p id="emptyState" class="empty">
+          暂时还没有任务。来添加一条今天要做的吧～
+        </p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
